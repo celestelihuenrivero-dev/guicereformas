@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+[hidden]{display:none!important}
 :root{--ink:#0d0d0d;--coal:#151515;--coal2:#1d1d1d;--gold:#d4af37;--gold2:#e8c860;--stone:#ece6dc;--mute:#9a958c;--line:rgba(212,175,55,.22)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -237,7 +238,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;font-size:.92rem;col
 <div style="flex:1 1 520px"><span class="kick">Pequeñas reparaciones</span>
 <h2 style="margin-bottom:14px">Solicita tu <span class="gb">cita</span> en un minuto</h2>
 <p class="lead">Un grifo que gotea, una lámpara, un enchufe o una persiana. Elige el día y la hora, adjunta una foto y listo.</p></div>
-<a href="#s-reparaciones" class="btn" data-t="reparaciones">Solicitar cita</a>
+<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><a href="#s-reparaciones" class="btn" data-t="reparaciones">Solicitar cita</a><a href="https://wa.me/34623720539?text=Hola%20GUICE!%20Necesito%20cancelar%20o%20cambiar%20mi%20cita." target="_blank" rel="noopener" style="color:var(--mute);font-size:.9rem;text-decoration:underline">¿Necesitas cancelar o cambiar tu cita?</a></div>
 </div></section>
 <section id="proceso"><div class="wrap">
 <span class="kick">Cómo trabajamos</span>
@@ -333,7 +334,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;font-size:.92rem;col
 <p class="err" id="bk-e" role="alert"></p>
 <button type="submit" class="btn" id="bk-b">Reservar cita</button>
 <p class="ok" id="bk-ok" role="status" hidden></p>
-<p class="hint small">Horario: lunes a viernes, de 9:00 a 17:00.</p>
+<a class="btn ghost" id="bk-cx" hidden target="_blank" rel="noopener" style="align-self:flex-start">Cancelar o cambiar mi cita</a>
+<p class="hint small">Horario: lunes a viernes, de 9:00 a 17:00. Puedes cancelar o cambiar tu cita sin coste hasta 24 horas antes, escribiéndonos por WhatsApp.</p>
 </form>
 </div></div>
 <div id="ck">Usamos cookies de análisis para saber cómo se usa la web. Puedes aceptarlas o rechazarlas. <a href="cookies.html" style="color:var(--gold)">Más información</a><div><button id="cka">Aceptar</button><button class="no" id="ckr">Rechazar</button></div></div>
@@ -391,7 +393,7 @@ bt.disabled=true;bt.textContent='Enviando…';
 Promise.all([].slice.call(fi.files,0,5).map(shrink)).then(function(fotos){
 return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nombre:n,telefono:p,zona:dir,trabajo:tr.join(' · '),dia:d,diaTexto:f,hora:h,duracion:Math.max(1,DUR()),detalle:tx,fotos:fotos.map(function(b){return{data:b,tipo:'image/jpeg'}})})}).then(function(r){return r.json()}).catch(function(){return{ok:true}})
 }).then(function(j){if(j&&j.ok===false){bt.disabled=false;bt.textContent='Reservar cita';er.textContent=j.motivo==='ocupado'?'Ese horario se acaba de ocupar. Elige otro, por favor.':(j.motivo==='antelacion'?'Las citas se reservan con al menos 24 horas de antelación.':'No se pudo reservar. Inténtalo de nuevo o escríbenos por WhatsApp.');selH='';document.getElementById('bk-h').value='';loadBusy();return}
-bk.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(function(x){if(x.type==='checkbox')x.checked=false;else x.value=''});th.innerHTML='';bk.querySelectorAll('.it').forEach(function(x){x.dataset.q=0;x.querySelector('output').textContent=0;x.classList.remove('on')});upd();bt.hidden=true;ok.textContent='¡Cita reservada! Nos vemos el '+f+' a las '+h+' en tu domicilio. Si necesitamos algo, te escribimos por WhatsApp.';ok.hidden=false})
+bk.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(function(x){if(x.type==='checkbox')x.checked=false;else x.value=''});th.innerHTML='';bk.querySelectorAll('.it').forEach(function(x){x.dataset.q=0;x.querySelector('output').textContent=0;x.classList.remove('on')});upd();bt.hidden=true;ok.textContent='¡Cita reservada! Nos vemos el '+f+' a las '+h+' en tu domicilio. Si necesitamos algo, te escribimos por WhatsApp.';ok.hidden=false;var cx=document.getElementById('bk-cx');cx.href='https://wa.me/34623720539?text='+encodeURIComponent('Hola GUICE! Necesito cancelar o cambiar mi cita del '+f+' a las '+h+', a nombre de '+n+'.');cx.hidden=false})
 .catch(function(){bt.disabled=false;bt.textContent='Reservar cita';er.textContent='No se pudo enviar. Revisa tu conexión o escríbenos por WhatsApp.'})});}
 var hd=document.getElementById('hd');addEventListener('scroll',function(){hd.classList.toggle('sc',scrollY>40)});
 var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
