@@ -111,12 +111,12 @@ header.sc{background:rgba(13,13,13,.92);backdrop-filter:blur(10px);padding:10px 
 .opts input{accent-color:#d4af37;width:18px;height:18px}
 .opts label:has(input:checked){border-color:var(--gold);background:rgba(212,175,55,.12)}
 .bk label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;letter-spacing:.06em;color:#d6d0c6}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
 .bk input[type=text],.bk input[type=date],.bk select,.bk textarea{font:inherit;font-size:1rem;color:var(--stone);background:var(--ink);border:1px solid rgba(236,230,220,.25);border-radius:12px;padding:12px 14px;min-height:46px;box-sizing:border-box;width:100%;color-scheme:dark}
 .bk input:focus,.bk select:focus,.bk textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 .bk .btn{align-self:flex-start;border:0;cursor:pointer;font-family:inherit}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.ok{color:#9be39b;margin:0;font-weight:600}.bk input[type=file]{font:inherit;color:var(--stone);background:var(--ink);border:1px dashed rgba(212,175,55,.5);border-radius:12px;padding:12px;min-height:46px}.bk input[type=tel]{font:inherit;font-size:1rem;color:var(--stone);background:var(--ink);border:1px solid rgba(236,230,220,.25);border-radius:12px;padding:12px 14px;min-height:46px;box-sizing:border-box;width:100%}.bk label.lg{flex-direction:row;align-items:flex-start;gap:10px;letter-spacing:0;font-size:.92rem}.bk label.lg input{width:20px;height:20px;accent-color:#d4af37;flex:none;margin-top:2px}.bk label.lg a{color:var(--gold);text-decoration:underline}.err{color:#ff9b8a;margin:0;font-size:.92rem;min-height:1em}
-@media(max-width:600px){.row2{grid-template-columns:1fr}}
+@media(max-width:600px){.row2{grid-template-columns:1fr}.row2[style]{grid-template-columns:2fr 1fr!important}}
 .rbar{display:none}@media(max-width:900px){.rbar{display:flex;align-items:center;position:fixed;left:16px;right:96px;bottom:24px;z-index:60;height:56px;justify-content:center;background:var(--gold);color:var(--ink);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45)}}
 .cat details{border:1px solid rgba(236,230,220,.15);border-radius:14px;margin-bottom:8px;background:var(--ink)}
 .cat summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;min-height:48px;box-sizing:border-box}
@@ -304,7 +304,22 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;font-size:.92rem;col
 <label>Tu nombre<input type="text" id="bk-n" autocomplete="name" required></label>
 <label>Teléfono (WhatsApp)<input type="tel" id="bk-p" autocomplete="tel" placeholder="Ej.: 612 345 678" required></label>
 </div>
-<label>Zona o barrio<input type="text" id="bk-z" placeholder="Ej.: Sants, Gràcia…" required></label>
+<fieldset><legend>Dirección del trabajo</legend>
+<div class="row2" style="grid-template-columns:3fr 1fr">
+<label>Calle<input type="text" id="bk-ca" autocomplete="address-line1" placeholder="Ej.: Carrer de Sants" required></label>
+<label>Número<input type="text" id="bk-nu" inputmode="numeric" required></label>
+</div>
+<div class="row3">
+<label>Piso<input type="text" id="bk-pi" placeholder="Ej.: 3º"></label>
+<label>Puerta<input type="text" id="bk-pu" placeholder="Ej.: 2ª"></label>
+<label>Escalera<input type="text" id="bk-es" placeholder="Opcional"></label>
+</div>
+<div class="row2">
+<label>Código postal<input type="text" id="bk-cp" inputmode="numeric" autocomplete="postal-code" placeholder="Ej.: 08014" required></label>
+<label>Barrio o ciudad<input type="text" id="bk-z" placeholder="Ej.: Sants, Barcelona" required></label>
+</div>
+<label>Información adicional<input type="text" id="bk-ad" placeholder="Ej.: portero automático, sin ascensor, timbre B…"></label>
+</fieldset>
 <fieldset><legend>Elige día y hora</legend>
 <div class="days" id="bk-days" role="group" aria-label="Días disponibles"></div>
 <div class="hours" id="bk-hours" role="group" aria-label="Horarios disponibles"></div>
@@ -317,7 +332,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;font-size:.92rem;col
 <label class="lg"><input type="checkbox" id="bk-l"> <span>He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>
 <p class="err" id="bk-e" role="alert"></p>
 <button type="submit" class="btn" id="bk-b">Reservar cita</button>
-<p class="ok" id="bk-ok" role="status" hidden>¡Cita reservada! Te esperamos el día y la hora elegidos. Si necesitamos algo, te escribimos por WhatsApp.</p>
+<p class="ok" id="bk-ok" role="status" hidden></p>
 <p class="hint small">Horario: lunes a viernes, de 9:00 a 17:00.</p>
 </form>
 </div></div>
@@ -362,19 +377,19 @@ fi.addEventListener('change',function(){th.innerHTML='';[].slice.call(fi.files,0
 function shrink(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1600/Math.max(im.width,im.height));var c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.8).split(',')[1])};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
 bk.addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('bk-e'),bt=document.getElementById('bk-b'),ok=document.getElementById('bk-ok');
 var sel=[].slice.call(bk.querySelectorAll('.it')).filter(function(x){return +x.dataset.q>0});var ot=document.getElementById('bk-o').value.trim();var tot=sel.reduce(function(s,x){return s+x.dataset.q*x.dataset.p},0);var tr=sel.map(function(x){return x.dataset.q+'× '+x.dataset.n+' ('+x.dataset.p+' €)'});if(ot)tr.push('Otro: '+ot);if(sel.length)tr.push('Total aprox.: '+Math.max(tot,40)+' €'+(tot<40?' (servicio mínimo)':''));
-var n=document.getElementById('bk-n').value.trim(),p=document.getElementById('bk-p').value.trim(),z=document.getElementById('bk-z').value.trim(),d=di.value,h=document.getElementById('bk-h').value,tx=document.getElementById('bk-t').value.trim();
+var n=document.getElementById('bk-n').value.trim(),p=document.getElementById('bk-p').value.trim(),z=document.getElementById('bk-z').value.trim(),ca=document.getElementById('bk-ca').value.trim(),nu=document.getElementById('bk-nu').value.trim(),pi=document.getElementById('bk-pi').value.trim(),pu=document.getElementById('bk-pu').value.trim(),es=document.getElementById('bk-es').value.trim(),cp=document.getElementById('bk-cp').value.trim(),ad=document.getElementById('bk-ad').value.trim(),d=di.value,h=document.getElementById('bk-h').value,tx=document.getElementById('bk-t').value.trim();
 if(!sel.length&&!ot){er.textContent='Elige al menos un trabajo con el botón +, o escribe cuál necesitas.';return}
-if(!n||!p||!z){er.textContent='Completa tu nombre, teléfono y zona.';return}if(DUR()>8){er.textContent='Estos trabajos llevan más de un día. Escríbenos por WhatsApp y lo organizamos.';return}if(!d||!h){er.textContent='Elige el día y la hora en la agenda.';return}
+if(!n||!p){er.textContent='Completa tu nombre y teléfono.';return}if(!ca||!nu||!cp||!z){er.textContent='Completa la dirección: calle, número, código postal y barrio o ciudad.';return}var dir=ca+' '+nu+(es?', esc. '+es:'')+(pi?', piso '+pi:'')+(pu?', puerta '+pu:'')+', '+cp+' '+z+(ad?' ('+ad+')':'');if(DUR()>8){er.textContent='Estos trabajos llevan más de un día. Escríbenos por WhatsApp y lo organizamos.';return}if(!d||!h){er.textContent='Elige el día y la hora en la agenda.';return}
 if(p.replace(/\D/g,'').length<9){er.textContent='Revisa el teléfono.';return}
 var dd=new Date(d+'T12:00:00');var wd=dd.getDay();if(wd===0||wd===6){er.textContent='Trabajamos de lunes a viernes. Elige otro día.';return}var hh=h.split(':');var dt=new Date(d+'T'+(hh[0].length<2?'0'+hh[0]:hh[0])+':'+hh[1]+':00');if(dt-new Date()<24*3600*1000){er.textContent='Las citas se piden con al menos 24 horas de antelación. Elige otro día u hora.';return}
 if(!fi.files.length){er.textContent='Adjunta al menos una foto de lo que hay que reparar.';return}if(!document.getElementById('bk-l').checked){er.textContent='Acepta la política de privacidad para enviar la solicitud.';return}
 er.textContent='';var f=dd.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
-if(!ENDPOINT){var m='Hola GUICE! Quisiera reservar una pequeña reparación.\n\nNombre: '+n+'\nTeléfono: '+p+'\nZona: '+z+'\nTrabajos:\n- '+tr.join('\n- ')+'\nDía: '+f+'\nHora: '+h+(tx?'\nDetalle: '+tx:'')+'\n\nTe envío fotos a continuación.';window.open('https://wa.me/34623720539?text='+encodeURIComponent(m),'_blank','noopener');return}
+if(!ENDPOINT){var m='Hola GUICE! Quisiera reservar una pequeña reparación.\n\nNombre: '+n+'\nTeléfono: '+p+'\nDirección: '+dir+'\nTrabajos:\n- '+tr.join('\n- ')+'\nDía: '+f+'\nHora: '+h+(tx?'\nDetalle: '+tx:'')+'\n\nTe envío fotos a continuación.';window.open('https://wa.me/34623720539?text='+encodeURIComponent(m),'_blank','noopener');return}
 bt.disabled=true;bt.textContent='Enviando…';
 Promise.all([].slice.call(fi.files,0,5).map(shrink)).then(function(fotos){
-return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nombre:n,telefono:p,zona:z,trabajo:tr.join(' · '),dia:d,diaTexto:f,hora:h,duracion:Math.max(1,DUR()),detalle:tx,fotos:fotos.map(function(b){return{data:b,tipo:'image/jpeg'}})})}).then(function(r){return r.json()}).catch(function(){return{ok:true}})
+return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nombre:n,telefono:p,zona:dir,trabajo:tr.join(' · '),dia:d,diaTexto:f,hora:h,duracion:Math.max(1,DUR()),detalle:tx,fotos:fotos.map(function(b){return{data:b,tipo:'image/jpeg'}})})}).then(function(r){return r.json()}).catch(function(){return{ok:true}})
 }).then(function(j){if(j&&j.ok===false){bt.disabled=false;bt.textContent='Reservar cita';er.textContent=j.motivo==='ocupado'?'Ese horario se acaba de ocupar. Elige otro, por favor.':(j.motivo==='antelacion'?'Las citas se reservan con al menos 24 horas de antelación.':'No se pudo reservar. Inténtalo de nuevo o escríbenos por WhatsApp.');selH='';document.getElementById('bk-h').value='';loadBusy();return}
-bk.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(function(x){if(x.type==='checkbox')x.checked=false;else x.value=''});th.innerHTML='';bk.querySelectorAll('.it').forEach(function(x){x.dataset.q=0;x.querySelector('output').textContent=0;x.classList.remove('on')});upd();bt.hidden=true;ok.hidden=false})
+bk.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(function(x){if(x.type==='checkbox')x.checked=false;else x.value=''});th.innerHTML='';bk.querySelectorAll('.it').forEach(function(x){x.dataset.q=0;x.querySelector('output').textContent=0;x.classList.remove('on')});upd();bt.hidden=true;ok.textContent='¡Cita reservada! Nos vemos el '+f+' a las '+h+' en tu domicilio. Si necesitamos algo, te escribimos por WhatsApp.';ok.hidden=false})
 .catch(function(){bt.disabled=false;bt.textContent='Reservar cita';er.textContent='No se pudo enviar. Revisa tu conexión o escríbenos por WhatsApp.'})});}
 var hd=document.getElementById('hd');addEventListener('scroll',function(){hd.classList.toggle('sc',scrollY>40)});
 var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
