@@ -347,6 +347,8 @@ function cm(){document.querySelectorAll('.md').forEach(function(m){m.classList.r
 document.querySelectorAll('[data-t]').forEach(function(a){a.onclick=function(e){e.preventDefault();om(a.dataset.t)}});
 document.querySelectorAll('.md').forEach(function(m){m.onclick=function(e){if(e.target===m||e.target.classList.contains('x'))cm()}});
 addEventListener('keydown',function(e){if(e.key==='Escape'){cm();cd()}});
+if(location.hash==='#reservar'){setTimeout(function(){om('reparaciones')},300)}
+
 
 var ENDPOINT='https://script.google.com/macros/s/AKfycbwP1KGoYm7zr4eixXWum3Ws6l-RpJqi1H9QK-qR-FW2621YNnT3NxoNFSPRrOE-9jMS-g/exec';
 var bk=document.getElementById('bk');
